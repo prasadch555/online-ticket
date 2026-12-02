@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administrator Dashboard | VoyageHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="/css/styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="vhNavbarHost"></div>
+    <section class="vh-hero-sub">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+          <h2 class="fw-bold mb-1"><i class="bi bi-shield-lock-fill me-2"></i>Administrator Control Center</h2>
+          <p class="mb-0 opacity-90 small">Live MongoDB metrics, inventory CRUD, passenger management, and revenue reports.</p>
+        </div>
+        <span class="badge bg-light text-dark px-3 py-2" id="adminIdentityBadge">Admin Session</span>
+      </div>
+    </section>
+
+    <main class="container py-4">
+      <!-- KPI Metrics -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="vh-card vh-stat-card p-3">
+            <div class="small text-muted">Total Passengers</div>
+            <div class="fs-4 fw-bold text-primary" id="admPassengers">-</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="vh-card vh-stat-card p-3">
+            <div class="small text-muted">Total Bookings</div>
+            <div class="fs-4 fw-bold text-dark" id="admBookings">-</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="vh-card vh-stat-card p-3">
+            <div class="small text-muted">Verified Gateway Revenue</div>
+            <div class="fs-4 fw-bold text-success" id="admVerifiedRev">₹0</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="vh-card vh-stat-card p-3">
+            <div class="small text-muted">Simulated Demo Revenue</div>
+            <div class="fs-4 fw-bold text-warning" id="admSimRev">₹0</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="vh-card p-3">
+            <div class="small text-muted">Bus Bookings</div>
+            <div class="fs-5 fw-bold" id="admBusCount">-</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="vh-card p-3">
+            <div class="small text-muted">Train Bookings</div>
+            <div class="fs-5 fw-bold" id="admTrainCount">-</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="vh-card p-3">
+            <div class="small text-muted">Flight Bookings</div>
+            <div class="fs-5 fw-bold" id="admFlightCount">-</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="vh-card p-3">
+            <div class="small text-muted">Hotel Reservations</div>
+            <div class="fs-5 fw-bold" id="admHotelCount">-</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <ul class="nav nav-pills mb-4 gap-1" id="adminTabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabOverview">Overview &amp; Reports</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabBookings">Bookings</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabPassengers">Passengers</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabBuses">Buses &amp; Operators</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabTrains">Trains</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabFlights">Flights</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabHotels">Hotels</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Overview & Reports -->
+        <div class="tab-pane fade show active" id="tabOverview">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="vh-card p-4">
+                <h5 class="fw-bold mb-3">Recent Booking Activity</h5>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle small mb-0">
+                    <thead class="table-light">
+                      <tr><th>ID</th><th>Passenger</th><th>Mode</th><th>Amount</th><th>Status</th><th>Payment</th></tr>
+                    </thead>
+                    <tbody id="admRecentBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="vh-card p-4 mb-4">
+                <h5 class="fw-bold mb-3">Service-wise Statistics</h5>
+                <div id="admServiceStats" class="small d-grid gap-2"></div>
+              </div>
+              <div class="vh-card p-4">
+                <h5 class="fw-bold mb-3">Daily &amp; Monthly Summary</h5>
+                <div id="admPeriodicStats" class="small"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bookings Management -->
+        <div class="tab-pane fade" id="tabBookings">
+          <div class="vh-card p-4">
+            <div class="row g-2 mb-3">
+              <div class="col-md-4"><input type="text" class="form-control form-control-sm" id="admSearchBookingId" placeholder="Search by Booking ID..." /></div>
+              <div class="col-md-3">
+                <select class="form-select form-select-sm" id="admFilterService">
+                  <option value="">All Services</option>
+                  <option value="bus">Bus</option>
+                  <option value="train">Train</option>
+                  <option value="flight">Flight</option>
+                  <option value="hotel">Hotel</option>
+                </select>
+              </div>
+              <div class="col-md-2"><button class="btn btn-sm vh-btn-primary w-100" id="admSearchBookingsBtn">Search</button></div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm table-hover align-middle small mb-0">
+                <thead class="table-light">
+                  <tr><th>Booking ID</th><th>Passenger</th><th>Mode</th><th>Provider</th><th>Total</th><th>Booking</th><th>Payment</th><th>Action</th></tr>
+                </thead>
+                <tbody id="admBookingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Passenger Management -->
+        <div class="tab-pane fade" id="tabPassengers">
+          <div class="vh-card p-4">
+            <div class="d-flex gap-2 mb-3">
+              <input type="text" class="form-control form-control-sm w-auto" id="admPaxSearch" placeholder="Search name, email, city..." />
+              <button class="btn btn-sm vh-btn-primary" id="admPaxSearchBtn">Search</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle small mb-0">
+                <thead class="table-light">
+                  <tr><th>Name</th><th>Email</th><th>Phone</th><th>City</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="admPassengersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bus & Operator Management -->
+        <div class="tab-pane fade" id="tabBuses">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="vh-card p-3 mb-3">
+                <h6 class="fw-bold mb-2">Add Bus Operator</h6>
+                <form id="admAddOperatorForm" class="d-grid gap-2">
+                  <input type="text" class="form-control form-control-sm" id="opName" placeholder="Operator Name" required />
+                  <input type="text" class="form-control form-control-sm" id="opPhone" placeholder="Contact Phone" required />
+                  <button type="submit" class="btn btn-sm vh-btn-primary">Add Operator</button>
+                </form>
+              </div>
+              <div class="vh-card p-3">
+                <h6 class="fw-bold mb-2">Add New Bus Schedule</h6>
+                <form id="admAddBusForm" class="d-grid gap-2">
+                  <input type="text" class="form-control form-control-sm" id="newBusOp" placeholder="Operator Name" required />
+                  <div class="row g-2">
+                    <div class="col-6"><input type="text" class="form-control form-control-sm" id="newBusFrom" placeholder="From City" required /></div>
+                    <div class="col-6"><input type="text" class="form-control form-control-sm" id="newBusTo" placeholder="To City" required /></div>
+                  </div>
+                  <input type="date" class="form-control form-control-sm" id="newBusDate" required />
+                  <div class="row g-2">
+                    <div class="col-6"><input type="text" class="form-control form-control-sm" id="newBusDep" placeholder="Dep (21:00)" required /></div>
+                    <div class="col-6"><input type="text" class="form-control form-control-sm" id="newBusArr" placeholder="Arr (06:00)" required /></div>
+                  </div>
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <select class="form-select form-select-sm" id="newBusStyle">
+                        <option value="Sleeper">Sleeper</option>
+                        <option value="Seater">Seater</option>
+                      </select>
+                    </div>
+                    <div class="col-6"><input type="number" class="form-control form-control-sm" id="newBusPrice" placeholder="Price (INR)" required /></div>
+                  </div>
+                  <button type="submit" class="btn btn-sm vh-btn-primary">Add Bus</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="vh-card p-3">
+                <h6 class="fw-bold mb-2">Bus Schedules</h6>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle small mb-0">
+                    <thead class="table-light"><tr><th>Operator</th><th>Route</th><th>Date</th><th>Price</th><th>Avail</th><th>Action</th></tr></thead>
+                    <tbody id="admBusesBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Train Management -->
+        <div class="tab-pane fade" id="tabTrains">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="vh-card p-3">
+                <h6 class="fw-bold mb-2">Add Sample Train</h6>
+                <form id="admAddTrainForm" class="d-grid gap-2">
+                  <input type="text" class="form-control form-control-sm" id="trNum" placeholder="Train Number (e.g. 12657-DEMO)" required />
+                  <input type="text" class="form-control form-control-sm" id="trName" placeholder="Train Name" required />
+                  <input type="text" class="form-control form-control-sm" id="trSrc" placeholder="Source Station" required />
+                  <input type="text" class="form-control form-control-sm" id="trDest" placeholder="Destination Station" required />
+                  <div class="row g-2">
+                    <div class="col-6"><input type="text" class="form-control form-control-sm" id="trDep" placeholder="Dep (20:00)" required /></div>
+                    <div class="col-6"><input type="text" class="form-control form-control-sm" id="trArr" placeholder="Arr (06:00)" required /></div>
+                  </div>
+                  <div class="row g-2">
+                    <div class="col-6"><input type="number" class="form-control form-control-sm" id="trSlFare" placeholder="SL Fare" value="450" required /></div>
+                    <div class="col-6"><input type="number" class="form-control form-control-sm" id="tr3aFare" placeholder="3A Fare" value="1150" required /></div>
+                  </div>
+                  <button type="submit" class="btn btn-sm vh-btn-primary">Add Train</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="vh-card p-3">
+                <h6 class="fw-bold mb-2">Train Records</h6>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle small mb-0">
+                    <thead class="table-light"><tr><th>Number</th><th>Name</th><th>Route</th><th>Timings</th><th>Action</th></tr></thead>
+                    <tbody id="admTrainsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flight Management -->
+        <div class="tab-pane fade" id="tabFlights">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="vh-card p-3">
+                <h6 class="fw-bold mb-2">Add Flight Record</h6>
+                <form id="admAddFlightForm" class="d-grid gap-2">
+                  <input type="text" class="form-control form-control-sm" id="flAirlineIn" placeholder="Airline Name" required />
+                  <input type="text" class="form-control form-control-sm" id="flNumIn" placeholder="Flight No (e.g. SI-901)" required />
+                  <input type="text" class="form-control form-control-sm" id="flDepCityIn" placeholder="Departure City" required />
+                  <input type="text" class="form-control form-control-sm" id="flArrCityIn" placeholder="Arrival City" required />
+                  <div class="row g-2">
+                    <div class="col-6"><input type="text" class="form-control form-control-sm" id="flDepTimeIn" placeholder="Dep (10:00)" required /></div>
+                    <div class="col-6"><input type="text" class="form-control form-control-sm" id="flArrTimeIn" placeholder="Arr (12:00)" required /></div>
+                  </div>
+                  <input type="number" class="form-control form-control-sm" id="flEcoFareIn" placeholder="Economy Fare (INR)" value="4200" required />
+                  <button type="submit" class="btn btn-sm vh-btn-primary">Add Flight</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="vh-card p-3">
+                <h6 class="fw-bold mb-2">Flight Records</h6>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle small mb-0">
+                    <thead class="table-light"><tr><th>Flight</th><th>Airline</th><th>Route</th><th>Eco Fare</th><th>Action</th></tr></thead>
+                    <tbody id="admFlightsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hotel Management -->
+        <div class="tab-pane fade" id="tabHotels">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="vh-card p-3">
+                <h6 class="fw-bold mb-2">Add Hotel Property</h6>
+                <form id="admAddHotelForm" class="d-grid gap-2">
+                  <input type="text" class="form-control form-control-sm" id="htNameIn" placeholder="Hotel Name" required />
+                  <input type="text" class="form-control form-control-sm" id="htDestIn" placeholder="Destination City" required />
+                  <input type="text" class="form-control form-control-sm" id="htLocIn" placeholder="Location / Area" required />
+                  <div class="row g-2">
+                    <div class="col-6"><input type="number" class="form-control form-control-sm" id="htPriceIn" placeholder="Nightly Rate" value="4500" required /></div>
+                    <div class="col-6"><input type="number" class="form-control form-control-sm" id="htRoomsIn" placeholder="Rooms" value="10" required /></div>
+                  </div>
+                  <button type="submit" class="btn btn-sm vh-btn-primary">Add Hotel</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="vh-card p-3">
+                <h6 class="fw-bold mb-2">Hotels Inventory</h6>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle small mb-0">
+                    <thead class="table-light"><tr><th>Hotel</th><th>Destination</th><th>Rooms</th><th>Rating</th><th>Action</th></tr></thead>
+                    <tbody id="admHotelsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="vhFooterHost"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin_dashboard.js"></script>
+  </body>
+</html>

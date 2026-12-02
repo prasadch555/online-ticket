@@ -1,0 +1,258 @@
+/* VoyageHub - Multi-Mode Travel Booking & Management System */
+:root {
+  --vh-primary: #0b4f8a;
+  --vh-primary-dark: #073763;
+  --vh-accent: #1976d2;
+  --vh-sky: #e8f3fc;
+  --vh-bg: #f4f7fb;
+  --vh-surface: #ffffff;
+  --vh-text: #0f172a;
+  --vh-muted: #64748b;
+  --vh-border: #e2e8f0;
+  --vh-success: #0f9d58;
+  --vh-warning: #d97706;
+  --vh-danger: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background-color: var(--vh-bg);
+  color: var(--vh-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Navbar */
+.vh-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--vh-border);
+  box-shadow: 0 2px 14px rgba(11, 79, 138, 0.06);
+}
+
+.vh-navbar .navbar-brand {
+  font-weight: 800;
+  color: var(--vh-primary);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vh-navbar .nav-link {
+  font-weight: 600;
+  color: #334155;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.vh-navbar .nav-link:hover,
+.vh-navbar .nav-link.active {
+  color: var(--vh-primary);
+  background-color: var(--vh-sky);
+}
+
+/* Hero Banner */
+.vh-hero {
+  position: relative;
+  background: linear-gradient(135deg, rgba(7, 55, 99, 0.92), rgba(25, 118, 210, 0.82)),
+    url("/images/hero-banner.svg") center/cover no-repeat;
+  color: #ffffff;
+  padding: 4.5rem 0 5.5rem;
+  overflow: hidden;
+}
+
+.vh-hero-sub {
+  background: linear-gradient(135deg, var(--vh-primary-dark), var(--vh-accent));
+  color: #ffffff;
+  padding: 2.5rem 0;
+}
+
+.vh-search-panel {
+  background: var(--vh-surface);
+  border-radius: 1rem;
+  box-shadow: 0 20px 45px rgba(7, 55, 99, 0.16);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  margin-top: -3.2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.vh-mode-tabs .nav-link {
+  color: var(--vh-muted);
+  font-weight: 700;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0;
+  transition: all 0.2s ease;
+}
+
+.vh-mode-tabs .nav-link.active {
+  color: var(--vh-primary);
+  background: transparent;
+  border-bottom-color: var(--vh-primary);
+}
+
+/* Cards & Animations */
+.vh-card {
+  background: var(--vh-surface);
+  border: 1px solid var(--vh-border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.vh-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(11, 79, 138, 0.12);
+}
+
+.vh-service-tile {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.vh-service-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 1rem;
+  background: var(--vh-sky);
+  color: var(--vh-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.vh-badge-demo {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.vh-btn-primary {
+  background-color: var(--vh-primary);
+  border-color: var(--vh-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.vh-btn-primary:hover {
+  background-color: var(--vh-primary-dark);
+  border-color: var(--vh-primary-dark);
+  color: #ffffff;
+}
+
+/* Bus Seat Map */
+.modal-content {
+  background-color: #ffffff;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 0.85rem;
+  background: #f8fafc;
+  border: 1px solid var(--vh-border);
+  border-radius: 0.85rem;
+  overflow: hidden;
+}
+
+.seat-btn {
+  border: 1.5px solid #94a3b8;
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.seat-btn:hover:not(:disabled) {
+  border-color: var(--vh-primary);
+  background: var(--vh-sky);
+}
+
+.seat-btn.selected {
+  background: var(--vh-primary);
+  border-color: var(--vh-primary-dark);
+  color: #ffffff;
+}
+
+.seat-btn:disabled,
+.seat-btn.booked {
+  background: #e2e8f0;
+  border-color: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.seat-legend-box {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* Fade-in animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.45s ease both;
+}
+
+/* Footer */
+.vh-footer {
+  background: #0b2239;
+  color: #cbd5e1;
+  padding: 3rem 0 1.5rem;
+  margin-top: 4rem;
+}
+
+.vh-footer a {
+  color: #93c5fd;
+  text-decoration: none;
+}
+
+.vh-footer a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Stat cards */
+.vh-stat-card {
+  border-left: 4px solid var(--vh-primary);
+}

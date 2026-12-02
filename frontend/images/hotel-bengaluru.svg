@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b4f8a"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#g1)"/>
+  <rect x="80" y="95" width="170" height="215" rx="8" fill="#ffffff" opacity="0.92"/>
+  <rect x="275" y="130" width="235" height="180" rx="8" fill="#e0f2fe" opacity="0.95"/>
+  <rect x="110" y="125" width="35" height="35" rx="4" fill="#0b4f8a" opacity="0.25"/>
+  <rect x="165" y="125" width="35" height="35" rx="4" fill="#0b4f8a" opacity="0.25"/>
+  <rect x="110" y="180" width="35" height="35" rx="4" fill="#0b4f8a" opacity="0.25"/>
+  <rect x="165" y="180" width="35" height="35" rx="4" fill="#0b4f8a" opacity="0.25"/>
+  <rect x="305" y="165" width="175" height="22" rx="4" fill="#0284c7" opacity="0.25"/>
+  <rect x="305" y="205" width="175" height="22" rx="4" fill="#0284c7" opacity="0.25"/>
+  <circle cx="480" cy="70" r="36" fill="#fde047" opacity="0.85"/>
+  <text x="36" y="340" fill="#ffffff" font-family="sans-serif" font-weight="700" font-size="22">BENGALURU LUXURY STAY</text>
+</svg>

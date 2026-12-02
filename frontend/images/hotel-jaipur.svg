@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#g3)"/>
+  <path d="M120 280 L120 150 L200 110 L300 75 L400 110 L480 150 L480 280 Z" fill="#fff7ed" opacity="0.93"/>
+  <circle cx="300" cy="145" r="30" fill="#f59e0b" opacity="0.35"/>
+  <rect x="175" y="185" width="45" height="70" rx="22" fill="#0b4f8a" opacity="0.28"/>
+  <rect x="278" y="185" width="45" height="70" rx="22" fill="#0b4f8a" opacity="0.28"/>
+  <rect x="380" y="185" width="45" height="70" rx="22" fill="#0b4f8a" opacity="0.28"/>
+  <text x="36" y="340" fill="#ffffff" font-family="sans-serif" font-weight="700" font-size="22">JAIPUR HERITAGE HAVELI</text>
+</svg>

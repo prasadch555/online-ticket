@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VoyageHub | Multi-Mode Travel Booking & Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="/css/styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="vhNavbarHost"></div>
+
+    <main>
+      <!-- Hero Banner -->
+      <section class="vh-hero">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-8 animate-fade-up">
+              <span class="badge bg-light text-primary fw-semibold px-3 py-2 mb-3 rounded-pill">
+                <i class="bi bi-stars me-1"></i>Centralized Multi-Mode Travel Platform
+              </span>
+              <h1 class="display-5 fw-bold mb-3">
+                Book Buses, Trains, Flights &amp; Hotels in One Seamless Hub
+              </h1>
+              <p class="lead opacity-90 mb-0">
+                Compare demonstration schedules, pick seats or luxury rooms, pay securely in test/demo mode, and download instant PDF e-tickets.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabbed Unified Search Box -->
+      <section class="container">
+        <div class="vh-search-panel p-3 p-md-4 animate-fade-up">
+          <ul class="nav nav-tabs vh-mode-tabs mb-3" id="homeSearchTabs" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabBus" type="button">
+                <i class="bi bi-bus-front me-1"></i>Bus
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabTrain" type="button">
+                <i class="bi bi-train-front me-1"></i>Train
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabFlight" type="button">
+                <i class="bi bi-airplane me-1"></i>Flight
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabHotel" type="button">
+                <i class="bi bi-building me-1"></i>Hotels
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Bus Search -->
+            <div class="tab-pane fade show active" id="tabBus">
+              <form id="homeBusForm" class="row g-3 align-items-end">
+                <div class="col-sm-6 col-lg-3">
+                  <label class="form-label fw-semibold small text-nowrap">From City</label>
+                  <input type="text" class="form-control" name="from" value="Hyderabad" required />
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                  <label class="form-label fw-semibold small text-nowrap">To City</label>
+                  <input type="text" class="form-control" name="to" value="Bengaluru" required />
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                  <label class="form-label fw-semibold small text-nowrap">Journey Date</label>
+                  <input type="date" class="form-control" name="date" id="homeBusDate" required />
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                  <label class="form-label fw-semibold small text-nowrap">Passengers</label>
+                  <input type="number" class="form-control" name="passengers" min="1" max="10" value="1" required />
+                </div>
+                <div class="col-12 col-lg-2 d-grid">
+                  <button type="submit" class="btn vh-btn-primary py-2">
+                    <i class="bi bi-search me-1"></i>Search Buses
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Train Search -->
+            <div class="tab-pane fade" id="tabTrain">
+              <form id="homeTrainForm" class="row g-3 align-items-end">
+                <div class="col-sm-6 col-lg-3">
+                  <label class="form-label fw-semibold small text-nowrap">Source Station</label>
+                  <input type="text" class="form-control" name="source" value="Hyderabad" required />
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                  <label class="form-label fw-semibold small text-nowrap">Destination Station</label>
+                  <input type="text" class="form-control" name="destination" value="Bengaluru" required />
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                  <label class="form-label fw-semibold small text-nowrap">Journey Date</label>
+                  <input type="date" class="form-control" name="date" id="homeTrainDate" required />
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                  <label class="form-label fw-semibold small text-nowrap">Travel Class</label>
+                  <select class="form-select" name="travel_class">
+                    <option value="">All Classes</option>
+                    <option value="SL">Sleeper (SL)</option>
+                    <option value="3A" selected>AC 3 Tier (3A)</option>
+                    <option value="2A">AC 2 Tier (2A)</option>
+                    <option value="1A">First AC (1A)</option>
+                    <option value="CC">Chair Car (CC)</option>
+                  </select>
+                </div>
+                <div class="col-12 col-lg-2 d-grid">
+                  <button type="submit" class="btn vh-btn-primary py-2">
+                    <i class="bi bi-search me-1"></i>Search Trains
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Flight Search -->
+            <div class="tab-pane fade" id="tabFlight">
+              <form id="homeFlightForm" class="row g-3 align-items-end">
+                <div class="col-sm-6 col-lg-3">
+                  <label class="form-label fw-semibold small text-nowrap">Departure City</label>
+                  <input type="text" class="form-control" name="departure_city" value="Hyderabad" required />
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                  <label class="form-label fw-semibold small text-nowrap">Arrival City</label>
+                  <input type="text" class="form-control" name="arrival_city" value="Bengaluru" required />
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                  <label class="form-label fw-semibold small text-nowrap">Departure Date</label>
+                  <input type="date" class="form-control" name="departure_date" id="homeFlightDate" required />
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                  <label class="form-label fw-semibold small text-nowrap">Cabin Class</label>
+                  <select class="form-select" name="travel_class">
+                    <option value="Economy" selected>Economy</option>
+                    <option value="Premium Economy">Premium Economy</option>
+                    <option value="Business">Business</option>
+                  </select>
+                </div>
+                <div class="col-12 col-lg-2 d-grid">
+                  <button type="submit" class="btn vh-btn-primary py-2">
+                    <i class="bi bi-search me-1"></i>Search Flights
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Hotel Search -->
+            <div class="tab-pane fade" id="tabHotel">
+              <form id="homeHotelForm" class="row g-3 align-items-end">
+                <div class="col-sm-6 col-lg-3">
+                  <label class="form-label fw-semibold small text-nowrap">Destination City</label>
+                  <input type="text" class="form-control" name="destination" value="Bengaluru" required />
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                  <label class="form-label fw-semibold small text-nowrap">Check-In</label>
+                  <input type="date" class="form-control" name="check_in" id="homeCheckIn" required />
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                  <label class="form-label fw-semibold small text-nowrap">Check-Out</label>
+                  <input type="date" class="form-control" name="check_out" id="homeCheckOut" required />
+                </div>
+                <div class="col-sm-3 col-lg-1">
+                  <label class="form-label fw-semibold small text-nowrap">Guests</label>
+                  <input type="number" class="form-control" name="guests" min="1" max="10" value="2" />
+                </div>
+                <div class="col-sm-3 col-lg-2">
+                  <label class="form-label fw-semibold small text-nowrap">Rooms</label>
+                  <input type="number" class="form-control" name="rooms" min="1" max="5" value="1" />
+                </div>
+                <div class="col-12 col-lg-2 d-grid">
+                  <button type="submit" class="btn vh-btn-primary py-2">
+                    <i class="bi bi-search me-1"></i>Find Hotels
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Four Prominent Booking Cards: BUS | TRAIN | FLIGHT | HOTELS -->
+      <section class="container py-5">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+          <div>
+            <h2 class="fw-bold mb-1">Choose Your Travel Mode</h2>
+            <p class="text-muted mb-0">Jump straight into live search, filtering, seat/room selection, and instant tickets.</p>
+          </div>
+          <span class="badge vh-badge-demo px-3 py-2">Sample Demonstration Inventory</span>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <a href="/bus.html" class="vh-service-tile vh-card vh-card-hover p-4 h-100">
+              <div class="vh-service-icon"><i class="bi bi-bus-front-fill"></i></div>
+              <h5 class="fw-bold mb-2">BUS</h5>
+              <p class="text-muted small mb-3">
+                Visual seat-map selection, AC/Non-AC &amp; Sleeper/Seater filters, boarding &amp; dropping points.
+              </p>
+              <span class="text-primary fw-semibold small">Book Bus Tickets <i class="bi bi-arrow-right"></i></span>
+            </a>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <a href="/train.html" class="vh-service-tile vh-card vh-card-hover p-4 h-100">
+              <div class="vh-service-icon"><i class="bi bi-train-front-fill"></i></div>
+              <h5 class="fw-bold mb-2">TRAIN</h5>
+              <p class="text-muted small mb-3">
+                Compare demonstration railway schedules, SL/3A/2A/1A/CC classes, durations, and fares.
+              </p>
+              <span class="text-primary fw-semibold small">Explore Trains <i class="bi bi-arrow-right"></i></span>
+            </a>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <a href="/flight.html" class="vh-service-tile vh-card vh-card-hover p-4 h-100">
+              <div class="vh-service-icon"><i class="bi bi-airplane-fill"></i></div>
+              <h5 class="fw-bold mb-2">FLIGHT</h5>
+              <p class="text-muted small mb-3">
+                One-way &amp; round-trip domestic flights, baggage allowances, cabin classes, and sorting.
+              </p>
+              <span class="text-primary fw-semibold small">Search Flights <i class="bi bi-arrow-right"></i></span>
+            </a>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <a href="/hotel.html" class="vh-service-tile vh-card vh-card-hover p-4 h-100">
+              <div class="vh-service-icon"><i class="bi bi-building-fill"></i></div>
+              <h5 class="fw-bold mb-2">HOTELS</h5>
+              <p class="text-muted small mb-3">
+                Compare curated stays, amenities, room types, and automatic multi-night cost calculation.
+              </p>
+              <span class="text-primary fw-semibold small">Reserve Hotels <i class="bi bi-arrow-right"></i></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Destinations -->
+      <section class="container pb-5">
+        <h2 class="fw-bold mb-1">Popular Destinations</h2>
+        <p class="text-muted mb-4">Click any destination to browse curated hotels and intercity connections.</p>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="vh-card vh-card-hover overflow-hidden h-100">
+              <img src="/images/hotel-bengaluru.svg" class="w-100" alt="Bengaluru" style="height: 170px; object-fit: cover;" />
+              <div class="p-3">
+                <h5 class="fw-bold mb-1">Bengaluru</h5>
+                <p class="text-muted small mb-3">Tech capital with vibrant gardens &amp; overnight links.</p>
+                <a href="/hotel.html?destination=Bengaluru" class="btn btn-outline-primary btn-sm w-100">View Stays</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="vh-card vh-card-hover overflow-hidden h-100">
+              <img src="/images/hotel-mumbai.svg" class="w-100" alt="Mumbai" style="height: 170px; object-fit: cover;" />
+              <div class="p-3">
+                <h5 class="fw-bold mb-1">Mumbai</h5>
+                <p class="text-muted small mb-3">Coastal metropolis with express rail &amp; air routes.</p>
+                <a href="/hotel.html?destination=Mumbai" class="btn btn-outline-primary btn-sm w-100">View Stays</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="vh-card vh-card-hover overflow-hidden h-100">
+              <img src="/images/hotel-jaipur.svg" class="w-100" alt="Jaipur" style="height: 170px; object-fit: cover;" />
+              <div class="p-3">
+                <h5 class="fw-bold mb-1">Jaipur</h5>
+                <p class="text-muted small mb-3">Royal heritage palaces &amp; scenic highway coaches.</p>
+                <a href="/hotel.html?destination=Jaipur" class="btn btn-outline-primary btn-sm w-100">View Stays</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="vh-card vh-card-hover overflow-hidden h-100">
+              <img src="/images/hotel-goa.svg" class="w-100" alt="Goa" style="height: 170px; object-fit: cover;" />
+              <div class="p-3">
+                <h5 class="fw-bold mb-1">Goa</h5>
+                <p class="text-muted small mb-3">Sunlit beaches, coastal resorts, and direct flights.</p>
+                <a href="/hotel.html?destination=Goa" class="btn btn-outline-primary btn-sm w-100">View Stays</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Services & Passenger Reviews -->
+      <section class="bg-white border-top border-bottom py-5">
+        <div class="container">
+          <div class="row g-4 align-items-center mb-5">
+            <div class="col-lg-4">
+              <div class="p-3">
+                <i class="bi bi-shield-check fs-2 text-primary mb-2 d-block"></i>
+                <h5 class="fw-bold">Atomic Seat &amp; Room Locking</h5>
+                <p class="text-muted small mb-0">
+                  MongoDB atomic updates prevent duplicate seat bookings and synchronize live room counts.
+                </p>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="p-3">
+                <i class="bi bi-credit-card-2-front fs-2 text-primary mb-2 d-block"></i>
+                <h5 class="fw-bold">Test &amp; Simulated Checkout</h5>
+                <p class="text-muted small mb-0">
+                  Supports UPI, GPay, PhonePe, Cards &amp; Net Banking in test mode or clearly labelled simulation.
+                </p>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="p-3">
+                <i class="bi bi-file-earmark-pdf fs-2 text-primary mb-2 d-block"></i>
+                <h5 class="fw-bold">Instant PDF E-Tickets</h5>
+                <p class="text-muted small mb-0">
+                  Download formatted PDF tickets containing your unique Booking ID, seats, and payment status.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="fw-bold mb-3">Recent Traveler Feedback</h4>
+          <div class="row g-3" id="homeReviewsRow"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="vhFooterHost"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

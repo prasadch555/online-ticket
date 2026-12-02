@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | VoyageHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="/css/styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="vhNavbarHost"></div>
+    <section class="vh-hero-sub">
+      <div class="container">
+        <h1 class="fw-bold mb-1">About VoyageHub</h1>
+        <p class="mb-0 opacity-90">Centralized Multi-Mode Travel Booking &amp; Management System</p>
+      </div>
+    </section>
+    <main class="container py-5">
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="vh-card p-4">
+            <h4 class="fw-bold mb-3">One Platform for Four Travel Modes</h4>
+            <p class="text-muted">
+              VoyageHub unifies intercity Bus coaches, Railway schedules, Domestic Flights, and Hotel reservations into a single Python Flask + MongoDB platform with atomic seat/room locking, PDF ticket generation, and role-based administration.
+            </p>
+            <div class="alert alert-warning small mb-0">
+              <strong>Demonstration Notice:</strong> All preloaded bus, train, flight, and hotel listings represent sample demonstration inventory. Unless live Razorpay/Stripe test credentials are configured in <code>.env</code>, checkout operates in clearly marked Simulated Demonstration Mode.
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="vh-card p-4">
+            <h5 class="fw-bold mb-3">Core Architecture</h5>
+            <ul class="list-unstyled small d-grid gap-2 mb-0">
+              <li><i class="bi bi-check-circle-fill text-primary me-2"></i>HTML5, CSS3, Bootstrap 5, Vanilla JS</li>
+              <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Python Flask REST APIs + Sessions</li>
+              <li><i class="bi bi-check-circle-fill text-primary me-2"></i>MongoDB + PyMongo (10 Collections)</li>
+              <li><i class="bi bi-check-circle-fill text-primary me-2"></i>Werkzeug Password Hashing &amp; CSRF</li>
+              <li><i class="bi bi-check-circle-fill text-primary me-2"></i>ReportLab PDF E-Ticket Generation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="vhFooterHost"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>document.addEventListener("DOMContentLoaded", () => VHAuth.hydrateSession("about"));</script>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passenger Registration | VoyageHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="/css/styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="vhNavbarHost"></div>
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+          <div class="vh-card p-4 p-md-5 animate-fade-up">
+            <div class="text-center mb-4">
+              <div class="vh-service-icon mx-auto"><i class="bi bi-person-plus-fill"></i></div>
+              <h3 class="fw-bold mb-1">Create Passenger Account</h3>
+              <p class="text-muted small">Register once to book buses, trains, flights, and hotels.</p>
+            </div>
+            <div id="regError" class="alert alert-danger d-none small"></div>
+            <form id="registerForm" class="row g-3">
+              <div class="col-12">
+                <label class="form-label fw-semibold small">Full Name</label>
+                <input type="text" class="form-control" id="regName" required minlength="2" placeholder="e.g. Priya Nair" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Email Address</label>
+                <input type="email" class="form-control" id="regEmail" required placeholder="priya@example.com" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Phone Number</label>
+                <input type="tel" class="form-control" id="regPhone" required placeholder="+91 9876543210" />
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small">City</label>
+                <input type="text" class="form-control" id="regCity" placeholder="e.g. Bengaluru" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Password</label>
+                <input type="password" class="form-control" id="regPassword" required minlength="8" placeholder="Min 8 chars, letters &amp; digits" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Confirm Password</label>
+                <input type="password" class="form-control" id="regConfirm" required minlength="8" placeholder="Repeat password" />
+              </div>
+              <div class="col-12 d-grid mt-2">
+                <button type="submit" class="btn vh-btn-primary py-2">Create Account</button>
+              </div>
+            </form>
+            <div class="text-center mt-4 small">
+              Already registered? <a href="/login.html" class="fw-semibold">Login here</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="vhFooterHost"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        await VHAuth.hydrateSession("register");
+        document.getElementById("registerForm").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const errBox = document.getElementById("regError");
+          errBox.classList.add("d-none");
+          const password = document.getElementById("regPassword").value;
+          const confirm = document.getElementById("regConfirm").value;
+          if (password !== confirm) {
+            errBox.textContent = "Passwords do not match.";
+            errBox.classList.remove("d-none");
+            return;
+          }
+          try {
+            await VHApi.request("/api/auth/register", {
+              method: "POST",
+              body: {
+                full_name: document.getElementById("regName").value.trim(),
+                email: document.getElementById("regEmail").value.trim(),
+                phone: document.getElementById("regPhone").value.trim(),
+                city: document.getElementById("regCity").value.trim(),
+                password,
+                confirm_password: confirm,
+              },
+            });
+            window.location.href = "/passenger_dashboard.html";
+          } catch (err) {
+            errBox.textContent = err.message;
+            errBox.classList.remove("d-none");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
